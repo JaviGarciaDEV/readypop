@@ -14,7 +14,7 @@ const TEXT = {
   en: {
     hints: { elegir: 'Match accepted. Now you pick your champion.', buscando: 'Declined. You go back to waiting.' },
     tryIt: 'Try it: tap Accept.',
-    release: (version, size) => `Version ${version}, ${size}. Free, for Windows 10 and 11. The app is in Spanish for now.`,
+    release: (version, size) => `Version ${version}, ${size}. Free, for Windows 10 and 11`,
   },
 }[document.documentElement.lang];
 
