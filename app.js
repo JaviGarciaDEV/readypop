@@ -26,18 +26,17 @@ again.onclick = () => {
 };
 
 // --- Descarga ---
-// Enlaza la última versión pública. Mientras solo haya versiones de prueba, enlaza la más nueva y lo dice.
-// Si GitHub no responde, los botones siguen llevando a la página de versiones.
+// Enlaza la última versión de producción. Las de prueba no se ofrecen.
+// Si no hay ninguna o GitHub no responde, los botones siguen llevando a la página de versiones.
 const REPO = 'JaviGarciaDEV/readypop';
 
 async function findDownload() {
-  const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`);
+  const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
   if (!res.ok) return;
-  const releases = (await res.json()).filter((r) => !r.draft).sort((a, b) => b.published_at.localeCompare(a.published_at));
-  const release = releases.find((r) => !r.prerelease) || releases[0];
-  const installer = release?.assets.find((a) => a.name.endsWith('.exe'));
+  const release = await res.json();
+  const installer = release.assets.find((a) => a.name.endsWith('.exe'));
   if (!installer?.browser_download_url.startsWith(`https://github.com/${REPO}/`)) return;
-  const label = `${release.prerelease ? 'Versión de prueba' : 'Versión'} ${release.tag_name.replace(/^v/, '')}`;
+  const label = `Versión ${release.tag_name.replace(/^v/, '')}`;
   const size = `${Math.round(installer.size / 1024 / 1024)} MB`;
   for (const link of document.querySelectorAll('.download')) link.href = installer.browser_download_url;
   for (const line of document.querySelectorAll('.release')) line.textContent = `${label}, ${size}. Gratis, para Windows 10 y 11`;

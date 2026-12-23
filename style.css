@@ -34,7 +34,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .brand { display: flex; align-items: center; gap: 6px; font: 400 30px/1 var(--titular); text-decoration: none; }
 .brand svg { width: 50px; height: 50px; }
 nav { display: flex; gap: 8px; }
-nav a { padding: 12px 14px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+nav a { white-space: nowrap; padding: 12px 14px; border-radius: 12px; font-weight: 600; text-decoration: none; }
 nav a:hover { background: rgb(21 19 43 / 12%); }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 24px; padding-block: 36px 44px; }
@@ -115,9 +115,27 @@ dd { max-width: 60ch; margin-top: 8px; color: #d9d5f0; }
 .last .wrap { position: relative; }
 .last h2 { max-width: 14ch; margin-bottom: 30px; font-size: clamp(40px, 6vw, 72px); }
 
-footer { padding-block: 36px calc(40px + env(safe-area-inset-bottom)); color: var(--niebla); font-size: 14px; }
-footer p + p { max-width: 100ch; margin-top: 12px; }
-footer a { display: inline-block; padding-block: 10px; }
+footer { padding-block: 44px calc(40px + env(safe-area-inset-bottom)); color: var(--niebla); font-size: 14px; }
+footer .brand { display: inline-flex; margin-left: -6px; color: var(--sol); }
+footer p { max-width: 100ch; }
+.links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-block: 14px 12px; font-size: 16px; }
+.links a { padding-block: 10px; }
+.links a:hover { color: var(--tiza); }
+
+/* --- Términos y privacidad --- */
+.title { padding-block: 30px 44px; }
+.title h1 { max-width: none; font-size: clamp(38px, 6vw, 68px); }
+.title p { margin-top: 14px; font-weight: 500; }
+.legal { padding-block: 44px 72px; }
+.legal > * { max-width: 68ch; }
+.legal h2 { margin: 44px 0 10px; font-size: 28px; }
+.legal p + p, .legal ul, .legal ul + p { margin-top: 12px; }
+.legal ul { padding-left: 1.2em; }
+.legal ul li { padding-left: 4px; counter-increment: none; }
+.legal ul li::before { content: none; }
+.legal li + li { margin-top: 6px; }
+.legal a { text-underline-offset: 3px; }
+.legal code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
 
 @media (max-width: 1080px) {
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
