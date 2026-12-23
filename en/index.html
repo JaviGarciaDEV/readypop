@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ReadyPop: accept your LoL match from your phone</title>
+  <meta name="description" content="Your phone rings when League of Legends finds a match. Accept, ban and pick your champion from the couch or the kitchen. Free for Windows.">
+  <meta name="theme-color" content="#ffc928">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="ReadyPop: accept your LoL match from your phone">
+  <meta property="og:description" content="Your phone rings when a match is found. Accept, ban and pick without going back to your PC.">
+  <meta property="og:url" content="https://readypop.app/en/">
+  <meta property="og:image" content="https://readypop.app/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://readypop.app/en/">
+  <link rel="alternate" hreflang="es" href="https://readypop.app/">
+  <link rel="alternate" hreflang="en" href="https://readypop.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://readypop.app/">
+  <script src="../idioma.js"></script>
+  <link rel="icon" href="../img/icono.png">
+  <link rel="apple-touch-icon" href="../img/icono.png">
+  <link rel="preload" href="../letras/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="logo" viewBox="0 0 120 120">
+      <g transform="rotate(12 60 60)">
+        <path fill="currentColor" fill-rule="evenodd" d="M43 8H77A14 14 0 0 1 91 22V98A14 14 0 0 1 77 112H43A14 14 0 0 1 29 98V22A14 14 0 0 1 43 8ZM35.6 64.6L55.5 85.9L85.3 47.7L74.7 39.3L54.5 65.1L45.4 55.4Z"/>
+        <path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M18 40Q7 60 18 80M102 40Q113 60 102 80"/>
+      </g>
+    </symbol>
+    <symbol id="wave" viewBox="0 0 24 60"><path fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" d="M18 6Q-4 30 18 54"/></symbol>
+  </svg>
+
+  <div class="top">
+    <header class="wrap">
+      <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg>ReadyPop</a>
+      <nav aria-label="Sections">
+        <a href="#funciones">What it does</a>
+        <a href="#empezar">Get started</a>
+        <a href="#dudas">FAQ</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="../" lang="es" hreflang="es" aria-label="Español">ES</a>
+        <a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a>
+      </div>
+    </header>
+
+    <main class="hero wrap" id="inicio">
+      <div class="pitch">
+        <h1>Accept your match away from your PC</h1>
+        <p>ReadyPop makes your phone ring when League of Legends finds a match. Accept, ban and pick your champion from the couch or the kitchen.</p>
+        <a class="download" href="https://github.com/JaviGarciaDEV/readypop/releases">Download for Windows</a>
+        <p class="release">Free, for Windows 10 and 11. The app is in Spanish for now.</p>
+      </div>
+
+      <div class="stage">
+        <div class="phone ringing" id="demo">
+          <svg class="wave left" aria-hidden="true"><use href="#wave"/></svg>
+          <svg class="wave right" aria-hidden="true"><use href="#wave"/></svg>
+          <div class="screen">
+            <div class="found">
+              <svg aria-hidden="true"><use href="#logo"/></svg>
+              <p>Match found!</p>
+              <button class="accept" type="button" data-next="elegir">Accept</button>
+              <button class="decline" type="button" data-next="buscando">Decline</button>
+            </div>
+            <img id="demo-elegir" src="../img/elegir.webp" alt="Champion select on the phone: it is your turn to pick, with Ahri highlighted and 26 seconds left" width="780" height="1600" hidden>
+            <img id="demo-buscando" src="../img/buscando.webp" alt="Waiting screen on the phone: finding a match" width="780" height="1600" hidden>
+          </div>
+        </div>
+        <p class="hint" aria-live="polite"><span id="hint">Try it: tap Accept.</span> <button id="again" type="button" hidden>Again</button></p>
+      </div>
+    </main>
+  </div>
+
+  <section id="funciones" aria-label="What it does">
+    <div class="fields">
+      <article class="ban">
+        <h3>Ban</h3>
+        <p>Select a champion and ban it. You can see both teams’ bans.</p>
+        <div class="phone"><div class="screen"><img src="../img/banear.webp" alt="The phone during the ban phase, with Yasuo selected and the button to ban him" width="780" height="1600" loading="lazy"></div></div>
+      </article>
+      <article class="pick">
+        <h3>Pick</h3>
+        <p>Find your champion by name or role and lock it in while you watch every player’s pick in real time.</p>
+        <div class="phone"><div class="screen"><img src="../img/elegir.webp" alt="The phone during the pick phase, with Ahri selected and the button to lock her in" width="780" height="1600" loading="lazy"></div></div>
+      </article>
+      <article class="aram">
+        <h3>Swap</h3>
+        <p>Swap champions or roles with your teammates: ask for a swap or answer the one they offer.</p>
+        <div class="phone"><div class="screen"><img src="../img/aram.webp" alt="The phone in ARAM: teammates, bench and a teammate offering Garen for Ahri" width="780" height="1600" loading="lazy"></div></div>
+      </article>
+      <article class="tune">
+        <h3>Get ready</h3>
+        <p>Change your summoner spells, runes and skin. It shows your own rune pages and the skins you already have.</p>
+        <div class="phone"><div class="screen"><img src="../img/runas.webp" alt="The phone showing the player’s list of rune pages" width="780" height="1600" loading="lazy"></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="empezar" class="start wrap" aria-labelledby="t-empezar">
+    <div>
+      <h2 id="t-empezar">No accounts, no sign-in</h2>
+      <ol>
+        <li>
+          <h3>Install ReadyPop on your PC</h3>
+          <p>Open the app and it will find the League of Legends client by itself.</p>
+        </li>
+        <li>
+          <h3>Scan the code with your phone</h3>
+          <p>It opens in the browser, so there is nothing to install on your phone. Both devices need to be on the same network, such as your home Wi-Fi.</p>
+        </li>
+        <li>
+          <h3>Turn on the sound and queue up</h3>
+          <p>Leave the page open and go grab a drink. When a match is found, your phone will call you.</p>
+        </li>
+      </ol>
+    </div>
+    <figure>
+      <img class="window" src="../img/pc.webp" alt="The ReadyPop window on the PC, with the QR code to link your phone" width="840" height="1496" loading="lazy">
+      <div class="phone"><div class="screen"><img src="../img/buscando.webp" alt="The phone waiting: finding a match, sound on" width="780" height="1600" loading="lazy"></div></div>
+    </figure>
+  </section>
+
+  <section id="dudas" class="faq" aria-labelledby="t-dudas">
+    <div class="wrap">
+      <h2 id="t-dudas">Before you install it</h2>
+      <dl>
+        <div>
+          <dt>Does it play for me?</dt>
+          <dd>No. ReadyPop never accepts, bans or picks anything on its own. You tap every action on your phone, and it does nothing once the game has started.</dd>
+        </div>
+        <div>
+          <dt>Has Riot approved it?</dt>
+          <dd>Not yet. ReadyPop is an independent project and has not been reviewed by Riot Games. Their terms restrict third-party programs, so we can’t guarantee that it won’t affect your account. Keep that in mind before you use it.</dd>
+        </div>
+        <div>
+          <dt>Windows shows a warning when I install it</dt>
+          <dd>You may see “Windows protected your PC” because the installer doesn’t have a paid signature. If you downloaded it from this page, click “More info” and then “Run anyway”.</dd>
+        </div>
+        <div>
+          <dt>Which phones does it work with?</dt>
+          <dd>It works on both iPhone and Android. It opens in your phone’s browser, with nothing to install.</dd>
+        </div>
+        <div>
+          <dt>What does it do with my data?</dt>
+          <dd>There are no accounts or sign-up, and it never asks for your League of Legends password. Your phone talks directly to your PC over your own network. It only goes online to look for new versions of the app on GitHub.</dd>
+        </div>
+        <div>
+          <dt>Do I have to update it myself?</dt>
+          <dd>No. It downloads new versions by itself and installs them when you close it. It never restarts while you are in queue or in a game.</dd>
+        </div>
+        <div>
+          <dt>Is the app in English?</dt>
+          <dd>Not yet. For now, both the PC window and the phone page are in Spanish, as you can see in the screenshots.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="last" aria-labelledby="t-last">
+    <svg aria-hidden="true"><use href="#logo"/></svg>
+    <div class="wrap">
+      <h2 id="t-last">Accept the next one from your phone</h2>
+      <a class="download" href="https://github.com/JaviGarciaDEV/readypop/releases">Download for Windows</a>
+      <p class="release">Free, for Windows 10 and 11. The app is in Spanish for now.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg>ReadyPop</a>
+      <p class="links">
+        <a href="terms/">Terms of service</a>
+        <a href="privacy/">Privacy policy</a>
+        <a href="https://github.com/JaviGarciaDEV/readypop/releases">All versions</a>
+      </p>
+      <!-- Texto exigido por Riot, tal cual: https://developer.riotgames.com/policies/general -->
+      <p lang="en">ReadyPop isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>
