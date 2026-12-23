@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ReadyPop: acepta tu partida de LoL desde el móvil</title>
+  <meta name="description" content="Tu móvil suena cuando League of Legends encuentra partida. Acepta, banea y elige campeón desde donde estés en casa. Gratis para Windows.">
+  <meta name="theme-color" content="#ffc928">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="ReadyPop: acepta tu partida de LoL desde el móvil">
+  <meta property="og:description" content="Tu móvil suena cuando hay partida. Acepta, banea y elige campeón sin volver al PC.">
+  <meta property="og:url" content="https://javigarciadev.github.io/readypop/">
+  <meta property="og:image" content="https://javigarciadev.github.io/readypop/img/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icono.png">
+  <link rel="apple-touch-icon" href="img/icono.png">
+  <link rel="preload" href="letras/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="logo" viewBox="0 0 120 120">
+      <g transform="rotate(12 60 60)">
+        <path fill="currentColor" fill-rule="evenodd" d="M43 8H77A14 14 0 0 1 91 22V98A14 14 0 0 1 77 112H43A14 14 0 0 1 29 98V22A14 14 0 0 1 43 8ZM35.6 64.6L55.5 85.9L85.3 47.7L74.7 39.3L54.5 65.1L45.4 55.4Z"/>
+        <path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M18 40Q7 60 18 80M102 40Q113 60 102 80"/>
+      </g>
+    </symbol>
+    <symbol id="wave" viewBox="0 0 24 60"><path fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" d="M18 6Q-4 30 18 54"/></symbol>
+  </svg>
+
+  <div class="top">
+    <header class="wrap">
+      <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg>ReadyPop</a>
+      <nav aria-label="Secciones">
+        <a href="#funciones">Qué hace</a>
+        <a href="#empezar">Cómo se empieza</a>
+        <a href="#dudas">Dudas</a>
+      </nav>
+    </header>
+
+    <main class="hero wrap" id="inicio">
+      <div class="pitch">
+        <h1>Acepta la partida sin volver al PC</h1>
+        <p>ReadyPop hace sonar tu móvil cuando League of Legends encuentra partida. Acepta, banea y elige campeón desde el sofá, la cocina o donde estés en casa.</p>
+        <a class="download" href="https://github.com/JaviGarciaDEV/readypop/releases">Descargar para Windows</a>
+        <p class="release">Gratis, para Windows 10 y 11</p>
+      </div>
+
+      <div class="stage">
+        <div class="phone ringing" id="demo">
+          <svg class="wave left" aria-hidden="true"><use href="#wave"/></svg>
+          <svg class="wave right" aria-hidden="true"><use href="#wave"/></svg>
+          <div class="screen">
+            <div class="found">
+              <svg aria-hidden="true"><use href="#logo"/></svg>
+              <p>¡Partida encontrada!</p>
+              <button class="accept" type="button" data-next="elegir">Aceptar</button>
+              <button class="decline" type="button" data-next="buscando">Rechazar</button>
+            </div>
+            <img id="demo-elegir" src="img/elegir.webp" alt="Pantalla de selección en el móvil: te toca elegir, con Ahri marcada y 26 segundos en el reloj" width="780" height="1600" hidden>
+            <img id="demo-buscando" src="img/buscando.webp" alt="Pantalla de espera en el móvil: buscando partida" width="780" height="1600" hidden>
+          </div>
+        </div>
+        <p class="hint" aria-live="polite"><span id="hint">Pruébalo: pulsa Aceptar.</span> <button id="again" type="button" hidden>Otra vez</button></p>
+      </div>
+    </main>
+  </div>
+
+  <section id="funciones" aria-labelledby="t-funciones">
+    <h2 id="t-funciones" class="wrap">Toda la selección, en la mano</h2>
+    <div class="fields">
+      <article class="ban">
+        <h3>Banea</h3>
+        <p>Ves los bans de los dos equipos y qué quiere jugar cada aliado, para no quitarle el campeón a nadie.</p>
+        <div class="phone"><div class="screen"><img src="img/banear.webp" alt="El móvil en el turno de ban, con Yasuo marcado y el botón Banear a Yasuo" width="780" height="1600" loading="lazy"></div></div>
+      </article>
+      <article class="pick">
+        <h3>Elige</h3>
+        <p>Busca por nombre o por posición. El reloj va con el del PC, y el móvil suena cuando te quedan 10 segundos.</p>
+        <div class="phone"><div class="screen"><img src="img/elegir.webp" alt="El móvil en el turno de elegir, con Ahri marcada y el botón Elegir a Ahri" width="780" height="1600" loading="lazy"></div></div>
+      </article>
+      <article class="aram">
+        <h3>Cambia</h3>
+        <p>En ARAM, coge un campeón del banquillo, vuelve a tirar o pídele el suyo a un aliado con un toque.</p>
+        <div class="phone"><div class="screen"><img src="img/aram.webp" alt="El móvil en ARAM: aliados, banquillo y un aliado que ofrece Garen por Ahri" width="780" height="1600" loading="lazy"></div></div>
+      </article>
+      <article class="tune">
+        <h3>Prepárate</h3>
+        <p>Cambia hechizos, runas y aspecto. Salen tus páginas de runas y los aspectos que ya tienes.</p>
+        <div class="phone"><div class="screen"><img src="img/runas.webp" alt="El móvil con la lista de páginas de runas del jugador" width="780" height="1600" loading="lazy"></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="empezar" class="start wrap" aria-labelledby="t-empezar">
+    <div>
+      <h2 id="t-empezar">Lo tienes funcionando en un par de minutos</h2>
+      <ol>
+        <li>
+          <h3>Instala ReadyPop en el PC</h3>
+          <p>Ábrelo y se queda junto al reloj de Windows. Encuentra solo el cliente de League of Legends.</p>
+        </li>
+        <li>
+          <h3>Escanea el código con el móvil</h3>
+          <p>Se abre en el navegador: en el móvil no se instala nada. Los dos tienen que estar en la misma red, como el wifi de casa.</p>
+        </li>
+        <li>
+          <h3>Activa el sonido y busca partida</h3>
+          <p>Deja la página abierta y vete a por algo de beber. Cuando haya partida, el móvil te llama.</p>
+        </li>
+      </ol>
+    </div>
+    <figure>
+      <img class="window" src="img/pc.webp" alt="La ventana de ReadyPop en el PC, con el código QR para vincular el móvil" width="840" height="1496" loading="lazy">
+      <div class="phone"><div class="screen"><img src="img/buscando.webp" alt="El móvil esperando: buscando partida, sonido activado" width="780" height="1600" loading="lazy"></div></div>
+    </figure>
+  </section>
+
+  <section id="dudas" class="faq" aria-labelledby="t-dudas">
+    <div class="wrap">
+      <h2 id="t-dudas">Antes de instalarla</h2>
+      <dl>
+        <div>
+          <dt>¿Juega por mí?</dt>
+          <dd>No. ReadyPop no acepta, banea ni elige nada por su cuenta. Cada acción la pulsas tú en el móvil, y no toca la partida una vez empezada.</dd>
+        </div>
+        <div>
+          <dt>¿Riot la ha aprobado?</dt>
+          <dd>Todavía no. ReadyPop es un proyecto independiente y no está revisado por Riot Games. Sus términos restringen los programas de terceros, así que no podemos garantizarte que no afecte a tu cuenta. Tenlo en cuenta antes de usarla.</dd>
+        </div>
+        <div>
+          <dt>Windows me saca un aviso al instalarla</dt>
+          <dd>Puede salir «Windows protegió su PC» porque el instalador no lleva una firma de pago. Si lo has descargado desde esta página, pulsa «Más información» y «Ejecutar de todas formas».</dd>
+        </div>
+        <div>
+          <dt>¿Con qué móviles funciona?</dt>
+          <dd>Funciona tanto en iPhone como en Android. Se abre en el navegador del móvil, sin instalar nada.</dd>
+        </div>
+        <div>
+          <dt>¿Qué hace con mis datos?</dt>
+          <dd>No hay cuentas ni registro, y no te pide la contraseña de League of Legends. El móvil habla directamente con tu PC por tu red. Solo sale a internet para buscar versiones nuevas en GitHub.</dd>
+        </div>
+        <div>
+          <dt>¿Tengo que actualizarla a mano?</dt>
+          <dd>No. Descarga sola las versiones nuevas y las instala al cerrarla. Nunca se reinicia mientras buscas partida o juegas.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="last" aria-labelledby="t-last">
+    <svg aria-hidden="true"><use href="#logo"/></svg>
+    <div class="wrap">
+      <h2 id="t-last">La próxima, acéptala desde la cocina</h2>
+      <a class="download" href="https://github.com/JaviGarciaDEV/readypop/releases">Descargar para Windows</a>
+      <p class="release">Gratis, para Windows 10 y 11</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><a href="https://github.com/JaviGarciaDEV/readypop/releases">Todas las versiones en GitHub</a></p>
+      <!-- Texto exigido por Riot, tal cual: https://developer.riotgames.com/policies/general -->
+      <p lang="en">ReadyPop isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
